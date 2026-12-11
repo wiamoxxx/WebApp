@@ -3,7 +3,7 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
 const host = process.env.HOST || '127.0.0.1';
-const port = Number(process.env.PORT || 3000);
+const port = Number(process.env.PORT || 3001);
 const password = process.env.EDC_PASSWORD || '123456';
 const sessions = new Map();
 const sessionTTL = 8 * 60 * 60 * 1000;

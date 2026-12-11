@@ -8,10 +8,10 @@ Install Node.js 22 or newer and Git. Check active TCP listeners and the proposed
 
 ```sh
 sudo ss -ltnp
-sudo ss -ltnp 'sport = :3000'
+sudo ss -ltnp 'sport = :3001'
 ```
 
-A header with no rows in the second command means there is no TCP listener on port 3000. If you use Docker, `docker ps --format 'table {{.Names}}\t{{.Ports}}'` also shows published container ports.
+A header with no rows in the second command means there is no TCP listener on port 3001. If you use Docker, `docker ps --format 'table {{.Names}}\t{{.Ports}}'` also shows published container ports.
 
 ```sh
 git clone https://github.com/wiamoxxx/WebApp.git
@@ -19,7 +19,7 @@ cd WebApp
 node server.mjs
 ```
 
-The server listens on http://127.0.0.1:3000. No npm dependencies or build step. The initial local login is username `wiam` and password `123456`. Set `EDC_PASSWORD` before exposing the app publicly. Restarting clears all sessions. For a foreground test with a private password:
+The server listens on http://127.0.0.1:3001. No npm dependencies or build step. The initial local login is username `wiam` and password `123456`. Set `EDC_PASSWORD` before exposing the app publicly. Restarting clears all sessions. For a foreground test with a private password:
 
 ```bash
 read -rsp 'Workspace password: ' EDC_PASSWORD; echo
@@ -68,4 +68,4 @@ For updates, pull the repository, repeat the copy step and run `sudo systemctl r
 
 ## Connect the portal
 
-With cloudflared running on the same host, add a published application route for `edc.wiamox.com` with service `http://127.0.0.1:3000`. Keep the original HTTP Host header. The existing portal card opens that hostname. Use `PORT` to change the listener if needed and update the tunnel target to match.
+With cloudflared running on the same host, add a published application route for `edc.wiamox.com` with service `http://127.0.0.1:3001`. Keep the original HTTP Host header. The existing portal card opens that hostname. Use `PORT` to change the listener if needed and update the tunnel target to match.
